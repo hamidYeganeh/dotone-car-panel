@@ -1,0 +1,123 @@
+{
+  "trip": {
+    "passengerName": "نیلوفر",
+    "origin": {
+      "name": "تهران، بلوار میرداماد، خیابان تابان غربی"
+    },
+    "destination": {
+      "name": "تهران، بلوار میرداماد، خیابان تابان شرقی",
+      "coordinates": [35.763289, 51.421542]
+    },
+    "arrivalTime": "17:12",
+    "minutes": 4,
+    "kilometers": 2.1,
+    "fareToman": 85000,
+    "driver": {
+      "name": "امیر رضایی",
+      "model": "BYD seal 5 dmi",
+      "plate": {
+        "prefix": "۲۱",
+        "letter": "ب",
+        "serial": "۴۶۵",
+        "region": "۱۱"
+      }
+    },
+    "weather": {
+      "temperature": 26,
+      "code": 2
+    }
+  },
+  "support": {
+    "online": true,
+    "message": "سؤال یا مشکلی در سفر دارید؟ ما همراه شما هستیم."
+  },
+  "stories": [
+    {
+      "id": "mydot-puzzle",
+      "category": "مای دات",
+      "image": "/trip/mydot-puzzle.webp",
+      "title": "تو؛ قطعه ارزشمند این پازل هستی.",
+      "description": "شبکه اجتماعی مای دات",
+      "artworkOnly": true
+    },
+    {
+      "id": "mydot-app",
+      "category": "مای دات",
+      "image": "/trip/mydot-app.webp",
+      "title": "شبکه اجتماعی نسل جدید",
+      "description": "اپلیکیشن مای دات",
+      "artworkOnly": true
+    },
+    {
+      "id": "logistics",
+      "category": "لجستیک و حمل‌ونقل جاده‌ای",
+      "image": "/trip/dotone-logistics.jpg",
+      "title": "جاده‌هایی از پیوند، بارهایی از اعتماد",
+      "description": "از مبدأ تا مقصد، بارها را به بازارها و کسب‌وکارها می‌رسانیم.",
+      "video": {
+        "src": "/trip/dotone-logistics.mp4",
+        "duration": "۰۰:۵۰"
+      }
+    },
+    {
+      "id": "rail",
+      "category": "حمل‌ونقل ریلی",
+      "image": "/trip/dotone-rail.jpg",
+      "title": "اراده‌ای آهنین، برای رفتن و رساندن",
+      "description": "روی ریل، بارها میان مراکز تولید و مقصدهای تجاری جابه‌جا می‌شوند.",
+      "video": {
+        "src": "/trip/dotone-rail.mp4",
+        "duration": "۰۰:۴۴"
+      }
+    },
+    {
+      "id": "media",
+      "image": "/trip/dotone-media.jpg",
+      "title": "خلق معنا، فراتر از تبلیغ",
+      "description": "با تصویر و روایت، میان برندها و مخاطبانشان پیوند می‌سازیم.",
+      "video": {
+        "src": "/trip/dotone-media.mp4",
+        "duration": "۰۰:۵۰"
+      }
+    },
+    {
+      "id": "banner",
+      "category": "گروه دات‌وان",
+      "image": "/trip/dotone-banner.jpg",
+      "title": "دات وان تنها یک مسیر نیست؛ منظومه‌ای است از نقطه ها...",
+      "description": "از حمل‌ونقل تا رسانه، هر نقطه بخشی از شبکهٔ دات‌وان است."
+    }
+  ],
+  "vod": [
+    {
+      "id": "messi-2017",
+      "title": "گل مسی به رئال در سال 2017",
+      "description": "گل لیونل مسی در ال‌کلاسیکو",
+      "image": "/trip/messi-2017.jpg",
+      "video": {
+        "src": "/trip/messi-2017.mp4",
+        "duration": "۰۲:۲۰"
+      }
+    },
+    {
+      "id": "golden-chick",
+      "title": "جوجه جوجه طلایی",
+      "description": "انیمیشن کوتاه کودکانه",
+      "image": "/trip/golden-chick.jpg",
+      "video": {
+        "src": "/trip/golden-chick.mp4",
+        "duration": "۰۱:۳۸"
+      }
+    },
+    {
+      "id": "mohammad-alizadeh",
+      "title": "محمد علیزاده - حرفت میشه",
+      "description": "ترانه‌ای با صدای محمد علیزاده",
+      "image": "/trip/mohammad-alizadeh.jpg",
+      "video": {
+        "src": "/trip/mohammad-alizadeh.mp4",
+        "duration": "۰۳:۵۷"
+      }
+    }
+  ]
+}

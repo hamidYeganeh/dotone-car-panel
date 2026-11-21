@@ -1,0 +1,226 @@
+/*
+ * DotOne design tokens → Tailwind v4 theme.
+ * Black and white. Primary is black in light and white in dark.
+ * Status colours stay, so success, warning, and danger are still distinct.
+ * Use only these utilities (bg-primary, text-muted, rounded-lg, text-h1 …).
+ * The default Tailwind palette and type scale are switched off on purpose,
+ * so hex colors and random sizes can't sneak into the code.
+ */
+
+/* `dark:` follows our theme switch (data-theme), not only the OS. Rarely needed: tokens already swap. */
+/* `short:` = short screens such as 1366×768 laptops (visible height ≤ 820px). */
+@custom-variant short (@media (max-height: 820px));
+
+/* Dark styles follow the nearest data-theme, so a light page inside a dark app stays light. */
+@custom-variant dark (&:is([data-theme='dark'], [data-theme='dark'] *):not([data-theme='light'], [data-theme='light'] *));
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./assets/fonts/Vazirmatn-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./assets/fonts/Vazirmatn-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Raw values per theme ---------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --page: #f5f5f5;
+  --surface: #ffffff;
+  --soft: #eeeeee;
+  --line: #e0e0e0;
+  --field: #c8c8c8;
+  --ink: #0b0b0d;
+  --muted: #5c5c5c;
+  --primary: #0b0b0d;
+  --on-primary: #ffffff;
+  --accent: #0b0b0d;
+  --navy: #0b0b0d;
+  --on-navy: #ffffff;
+  --on-navy-muted: #c4c4c4;
+  --on-navy-accent: #ffffff;
+  --success: #0e7a4b;
+  --on-success: #ffffff;
+  --success-soft: #e7f5ee;
+  --warning: #946000;
+  --warning-soft: #f8f1e3;
+  --warning-line: #e6d3a8;
+  --danger: #b42318;
+  --on-danger: #ffffff;
+  --danger-soft: #f8ebe9;
+  --danger-line: #e4c4c0;
+  --ring: rgb(11 11 13 / 0.35);
+  --shadow-color: 11 11 13;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0b0b0d;
+  --surface: #161616;
+  --soft: #242424;
+  --line: #2e2e2e;
+  --field: #3d3d3d;
+  --ink: #ffffff;
+  --muted: #a3a3a3;
+  --primary: #ffffff;
+  --on-primary: #0b0b0d;
+  --accent: #ffffff;
+  --navy: #0b0b0d;
+  --success: #3ddba0;
+  --on-success: #062016;
+  --success-soft: #12382c;
+  --warning: #e0a43a;
+  --warning-soft: #33280f;
+  --warning-line: #5a4519;
+  --danger: #f08a98;
+  --on-danger: #2a0a10;
+  --danger-soft: #3a1e24;
+  --danger-line: #6a2f3a;
+  --ring: rgb(255 255 255 / 0.45);
+  --shadow-color: 0 0 0;
+}
+
+/* ---------- Tailwind theme ---------- */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-navy: var(--navy);
+  --color-on-navy: var(--on-navy);
+  --color-on-navy-muted: var(--on-navy-muted);
+  --color-on-navy-accent: var(--on-navy-accent);
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-line: var(--warning-line);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+  --color-ring: var(--ring);
+
+  --font-sans: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+
+  --text-*: initial;
+  --text-display: 40px;
+  --text-display--line-height: 56px;
+  --text-kpi: 32px;
+  --text-kpi--line-height: 44px;
+  --text-h1: 28px;
+  --text-h1--line-height: 40px;
+  --text-h2: 22px;
+  --text-h2--line-height: 34px;
+  --text-h3: 18px;
+  --text-h3--line-height: 30px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 28px;
+  --text-body: 15px;
+  --text-body--line-height: 26px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 24px;
+  --text-label: 13px;
+  --text-label--line-height: 20px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  --shadow-card: 0 12px 36px rgb(var(--shadow-color) / 0.06);
+  --shadow-pop: 0 24px 64px rgb(var(--shadow-color) / 0.18);
+  --shadow-focus: 0 0 0 3px var(--ring);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    --mobile-nav-height: calc(3.3125rem + max(0.375rem, env(safe-area-inset-bottom)));
+    font-family: var(--font-sans);
+    background: var(--page);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-size: 15px;
+    line-height: 26px;
+  }
+  @media (width < 64rem) {
+    html:has([data-slot='mobile-navigation']) {
+      scrollbar-gutter: stable;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Numbers typed by users stay left-to-right inside RTL text. */
+  input[type='tel'],
+  input[dir='ltr'] {
+    text-align: end;
+  }
+
+  /* Keep a saved value on the white field. The blue wash is the browser's own paint. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:active,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--muted);
+    caret-color: var(--muted);
+    box-shadow: 0 0 0 1000px var(--surface) inset;
+  }
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--muted);
+    caret-color: var(--muted);
+    border-color: var(--accent);
+    box-shadow:
+      0 0 0 1000px var(--surface) inset,
+      var(--shadow-focus);
+  }
+
+  [dir='rtl'] {
+    --amount-alignment: right;
+    --amount-suffix-padding: 4rem 1rem;
+  }
+  [dir='ltr']:not([data-format='amount']) {
+    --amount-alignment: left;
+    --amount-suffix-padding: 1rem 4rem;
+  }
+
+  /* Keep digit order independent of the surrounding field's alignment. */
+  input[data-format='amount'] {
+    text-align: var(--amount-alignment, left);
+    unicode-bidi: bidi-override;
+  }
+  [data-input-suffix] > input[data-format='amount'] {
+    padding-inline: var(--amount-suffix-padding, 1rem 4rem);
+  }
+}

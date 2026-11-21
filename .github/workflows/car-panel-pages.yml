@@ -1,0 +1,47 @@
+name: car-panel-pages
+
+# Publishes the car panel as a static website to the public demo repo
+# amirsalehi-tech/dotone-car-panel-demo (branch gh-pages), served at
+# https://amirsalehi-tech.github.io/dotone-car-panel-demo/
+# Only the built files go there; the source code stays in this private repo.
+# Needs the secret CAR_PANEL_DEPLOY_KEY: the private half of a deploy key whose public half
+# is on the demo repo with write access (and nowhere else).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: car-panel-pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build static site
+        run: npm run build
+        env:
+          STATIC_EXPORT: "1"
+          NEXT_PUBLIC_BASE_PATH: /dotone-car-panel-demo
+      - name: Publish to the demo repo
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.CAR_PANEL_DEPLOY_KEY }}
+          external_repository: amirsalehi-tech/dotone-car-panel-demo
+          publish_branch: gh-pages
+          publish_dir: out
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: "Publish DotOne car panel"
